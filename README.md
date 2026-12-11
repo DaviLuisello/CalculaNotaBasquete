@@ -1,8 +1,10 @@
+```txt
+
 # 🏀 Simulador de Nota de Jogador de Basquete (Estilo SofaScore)
 
 
 
-Projeto desenvolvido em **Java** com foco na aplicação prática dos pilares da **Programação Orientada a Objetos (POO)**. O sistema simula a avaliação de desempenho de jogadores da NBA em partidas individuais (escala de `3.0` a `10.0`), registrando o histórico de jogos e calculando automaticamente as médias acumuladas da temporada.
+Projeto desenvolvido em **Java** com foco na aplicação prática dos pilares da **Programação Orientada a Objetos (POO)**. O sistema simula a avaliação de desempenho de jogadores da NBA em partidas individuais (escala de `3.0` a `10.0`), registrando o histórico de jogos em formato *box score*, atribuindo selos de atuação e calculando automaticamente as médias acumuladas da temporada.
 
 
 
@@ -16,11 +18,13 @@ Projeto desenvolvido em **Java** com foco na aplicação prática dos pilares da
 
 * **Interface (`Avaliavel`):** Define o contrato obrigatório `calcularNota(Partida partida)`, garantindo que qualquer tipo de jogador saiba calcular sua própria pontuação de desempenho.
 
-* **Classe Abstrata (`Jogador`):** Centraliza os atributos comuns (`nome` e `historicoPartidas`), o fluxo de registro de jogos e os métodos de cálculo das médias da temporada, evitando repetição de código.
+* **Classe Abstrata (`Jogador`):** Centraliza os atributos comuns (`nome` e `historicoPartidas`), o fluxo de registro de jogos e os 8 métodos de cálculo das médias da temporada, evitando repetição de código.
 
 * **Herança e Polimorfismo (`Armador`, `Ala`, `Pivo`):** Subclasses que estendem `Jogador` e sobrescrevem o método `calcularNota()`, aplicando multiplicadores específicos para refletir o impacto esperado de cada posição em quadra.
 
 * **Composição (`Partida`):** Representa as estatísticas individuais de cada jogo registrado no histórico do atleta (relação `1` para `0..*`).
+
+* **Dependência (`Main`):** Ponto de entrada via console responsável pelo cadastro polimórfico do atleta, validação de entradas, exibição da tabela de *box score* e atribuição dos selos de desempenho.
 
 
 
@@ -32,11 +36,11 @@ Projeto desenvolvido em **Java** com foco na aplicação prática dos pilares da
 
 
 
-A estrutura de classes, assinaturas de métodos e relacionamentos do projeto pode ser consultada no diagrama completo:
+A estrutura final de classes, assinaturas de métodos e relacionamentos do projeto pode ser consultada no diagrama completo:
 
 
 
-👉 **[Visualizar Diagrama de Classes UML (PDF)](./docs/diagrama_uml_simulador_nba.pdf)**
+👉 **[Visualizar Diagrama de Classes UML Final (PDF)](./docs/diagrama_uml_simulador_nba.pdf)**
 
 
 
@@ -52,21 +56,21 @@ A estrutura de classes, assinaturas de métodos e relacionamentos do projeto pod
 
 src/
 
-├── model/
+└── model/
 
-│   ├── Avaliavel.java    # Interface com o contrato de avaliação
+    ├── Avaliavel.java    # Interface com o contrato de avaliação
 
-│   ├── Jogador.java      # Classe abstrata com histórico e médias da temporada
+    ├── Jogador.java      # Classe abstrata com histórico e 8 médias da temporada
 
-│   ├── Armador.java      # Especialização com pesos para criação e perímetro
+    ├── Armador.java      # Especialização com pesos para criação e perímetro
 
-│   ├── Ala.java          # Especialização com pesos equilibrados
+    ├── Ala.java          # Especialização com pesos equilibrados
 
-│   ├── Pivo.java         # Especialização com pesos para garrafão e proteção de aro
+    ├── Pivo.java         # Especialização com pesos para garrafão e proteção de aro
 
-│   └── Partida.java      # Estatísticas brutas e nota individual do jogo
+    ├── Partida.java      # Estatísticas brutas, aproveitamento (FG%) e nota do jogo
 
-└── Main.java             # Interface de execução e testes via console
+    └── Main.java         # Menu interativo, tabela box score e selos de atuação
 
 ```
 
@@ -116,7 +120,7 @@ Base = (Pts * P1) + (Reb * P2) + (Ast * P3) + (Roubos * P4) + (Tocos * P5) - (Er
 
 
 
-### 3. Conversão para Escala SofaScore
+### 3. Conversão para Escala SofaScore e Selos de Atuação
 
 
 
@@ -125,6 +129,16 @@ Base = (Pts * P1) + (Reb * P2) + (Ast * P3) + (Roubos * P4) + (Tocos * P5) - (Er
 Nota = max(3.0, min(10.0, 6.5 + ((Base - 12.0) / 10.0)))
 
 ```
+
+
+
+* **`>= 9.0`:** `[ATUAÇÃO DE GALA]`
+
+* **`>= 7.5`:** `[DESTAQUE]`
+
+* **`>= 6.5`:** `[NA MÉDIA]`
+
+* **`< 6.5`:** `[ABAIXO DO ESPERADO]`
 
 
 
@@ -150,4 +164,4 @@ git clone https://github.com/seu-usuario/seu-repositorio.git
 
 2. Abra o projeto na sua IDE Java de preferência (VS Code, IntelliJ ou Eclipse).
 
-3. Compile e execute a classe `Main.java` para cadastrar um jogador, registrar partidas e consultar as médias da temporada.
+3. Compile e execute a classe `model.Main` para cadastrar um jogador, registrar partidas e consultar o *box score* e as médias da temporada.```
