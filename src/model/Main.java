@@ -35,7 +35,7 @@ public class Main {
         }
 
         while (opcao != 0 && jogador != null) {
-            exibirMenu();
+            exibirMenu(jogador);
             try {
                 opcao = scanner.nextInt();
                 scanner.nextLine();
@@ -43,23 +43,23 @@ public class Main {
                 switch (opcao) {
                     case 1 -> {
         
-                        System.out.println("Digite o nome do Adversario: \n");
+                        System.out.print("Digite o nome do Adversario: ");
                         String adversario = scanner.nextLine();
-                        System.out.println("Digite a quantidade de Pontos: \n");
+                        System.out.print("Digite a quantidade de Pontos: ");
                         int pontos = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Rebotes: \n");
+                        System.out.print("Digite a quantidade de Rebotes: ");
                         int rebotes = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Assistencias: \n");
+                        System.out.print("Digite a quantidade de Assistencias: ");
                         int assistencias = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Roubos de Bola: \n");
+                        System.out.print("Digite a quantidade de Roubos de Bola: ");
                         int roubosBola = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Tocos: \n");
+                        System.out.print("Digite a quantidade de Tocos: ");
                         int tocos = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Turnovers: \n");
+                        System.out.print("Digite a quantidade de Turnovers: ");
                         int turnovers = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Arremessos tentados: \n");
+                        System.out.print("Digite a quantidade de Arremessos tentados: ");
                         int arremessosTent = scanner.nextInt();
-                        System.out.println("Digite a quantidade de Arremessos Convertidos: \n");
+                        System.out.print("Digite a quantidade de Arremessos Convertidos: ");
                         int arremessosConv = scanner.nextInt();
                         scanner.nextLine();
 
@@ -72,7 +72,9 @@ public class Main {
                         roubosBola, tocos, turnovers, arremessosConv, arremessosTent);
                         
                         jogador.registrarPartida(partida);
-                        System.out.printf("Nota da partida: %.2f%n", partida.getNotaPartida());
+    
+                        System.out.printf("Nota da partida: %.2f %s%n",
+                        partida.getNotaPartida(),obterSelo(partida.getNotaPartida()));
 
                     }
 
@@ -82,20 +84,14 @@ public class Main {
                             break;
                         }
 
-                        for(Partida p: jogador.getHistoricoPartidas()){
-                            System.out.printf("Adversario da partida: %s%n", p.getAdversario());
-                            System.out.printf("Pontos na partida: %d%n", p.getPontos());
-                            System.out.printf("Rebotes na partida: %d%n", p.getRebotes());
-                            System.out.printf("Assistencias na partida: %d%n", p.getAssistencias());
-                            System.out.printf("Roubos de Bola na partida: %d%n", p.getRoubosBola());
-                            System.out.printf("Tocos na partida: %d%n", p.getTocos());
-                            System.out.printf("Turnovers na partida: %d%n", p.getTurnovers());
-                            System.out.printf("Aproveitamento de Arremessos na partida: %.2f%n", p.getAproveitamentoArremessos());
-                            System.out.printf("Nota na partida: %.2f%n", p.getNotaPartida());
-                            System.out.println("-----------------------------");
-
-                        }
-
+                       System.out.println("\nADVERSÁRIO      | PTS | REB | AST | ROB | TOC | TOV |  FG%  | NOTA");
+                       System.out.println("---------------------------------------------------------------------");
+                       for (Partida p : jogador.getHistoricoPartidas()) {
+                        System.out.printf("%-15s | %3d | %3d | %3d | %3d | %3d | %3d | %4.1f%% | %.2f%n",
+                        p.getAdversario(), p.getPontos(), p.getRebotes(), p.getAssistencias(),
+                        p.getRoubosBola(), p.getTocos(), p.getTurnovers(),
+                        p.getAproveitamentoArremessos(), p.getNotaPartida());
+                    }
                     }
 
                     case 3 -> {
@@ -112,7 +108,8 @@ public class Main {
                      System.out.printf("Media de Tocos: %.2f%n", jogador.calcularMediaTocos());
                      System.out.printf("Media de Turnovers: %.2f%n", jogador.calcularMediaTurnovers());
                      System.out.printf("Media de Aproveitamento: %.2f%n", jogador.calcularMediaAproveitamento());
-                     System.out.printf("Media de Notas: %.2f%n", jogador.calcularMediaNota());
+                     System.out.printf("Media de Notas: %.2f %s%n",jogador.calcularMediaNota(),
+                     obterSelo(jogador.calcularMediaNota()));
                      System.out.println("-----------------------------");
             
                     }
@@ -124,7 +121,8 @@ public class Main {
                         }
                         for(Partida p: jogador.getHistoricoPartidas()){
                         System.out.printf("Adversario da partida: %s%n", p.getAdversario());
-                        System.out.printf("Nota na partida: %.2f%n", p.getNotaPartida());
+                        System.out.printf("Nota na partida: %.2f %s%n",p.getNotaPartida(),
+                        obterSelo(p.getNotaPartida()));
                         System.out.println("-----------------------------");
                     }
                 }
@@ -143,15 +141,21 @@ public class Main {
         scanner.close();
     }
 
-    private static void exibirMenu() {
-        System.out.println("\n=== CALCULADORA DE NOTA DE BASQUETE ===");
-        System.out.println("1. Registrar nova Partida");
-        System.out.println("2. Ver Historico de Partidas");
-        System.out.println("3. Ver medias da temporada");
-        System.out.println("4. Ver Notas da temporada");
-        System.out.println("0. Sair");
-        System.out.print("Escolha uma opção: ");
-    }
+   
+    private static void exibirMenu(Jogador jogador) {
+    System.out.println("\n=========================================");
+    System.out.printf("   %s (%s) - SIMULADOR NBA%n",
+            jogador.getNome().toUpperCase(),
+            jogador.getClass().getSimpleName());
+    System.out.println("=========================================");
+    System.out.println("1. Registrar nova Partida");
+    System.out.println("2. Ver Historico de Partidas");
+    System.out.println("3. Ver medias da temporada");
+    System.out.println("4. Ver Notas da temporada");
+    System.out.println("0. Sair");
+    System.out.print("Escolha uma opção: ");
+}
+
      private static void exibirMenuPosicao() {
         System.out.println("Insira a Posição do Jogador:");
         System.out.println("1. Armador");
@@ -159,5 +163,21 @@ public class Main {
         System.out.println("3. Pivo");
         System.out.println("0. Sair");
         System.out.print("Escolha uma opção: ");
+    }
+
+    private static String obterSelo(double nota){
+        if(nota >= 9.0){
+            String selo = "[ATUAÇÃO DE GALA]";
+            return selo;
+        } else if(nota >= 7.5){
+            String selo = "[DESTAQUE]";
+            return selo;
+        } else if(nota >= 6.5){
+            String selo = "[NA MÉDIA]";
+            return selo;
+        } else{
+            String selo ="[ABAIXO DO ESPERADO]";
+            return selo;
+        }
     }
 }
