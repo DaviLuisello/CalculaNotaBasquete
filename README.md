@@ -40,7 +40,7 @@ A estrutura final de classes, assinaturas de métodos e relacionamentos do proje
 
 
 
-👉 **[Visualizar Diagrama de Classes UML Final (PDF)](./docs/diagrama_uml_simulador_nba.pdf)**
+👉 **[Abrir Diagrama de Classes UML (PDF)](./diagrama_uml_simulador_nba.pdf)**
 
 
 
