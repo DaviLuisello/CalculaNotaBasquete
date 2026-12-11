@@ -40,12 +40,7 @@ A estrutura final de classes, assinaturas de métodos e relacionamentos do proje
 
 
 
-👉 **[Visualizar Diagrama de Classes UML Final (PDF)](./docs/diagrama_uml_simulador_nba.pdf)**
-
-
-
-> *(Nota: Caso salve o PDF na raiz do repositório em vez da pasta `docs/`, ajuste o caminho do link acima para `./diagrama_uml_simulador_nba.pdf`)*
-
+👉 [Abrir Diagrama de Classes UML (PDF)](docs/diagrama_uml_simulador_nba.pdf)
 
 
 ### Estrutura de Pastas
