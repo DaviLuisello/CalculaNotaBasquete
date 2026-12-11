@@ -160,3 +160,12 @@ git clone https://github.com/seu-usuario/seu-repositorio.git
 2. Abra o projeto na sua IDE Java de preferência (VS Code, IntelliJ ou Eclipse).
 
 3. Compile e execute a classe `model.Main` para cadastrar um jogador, registrar partidas e consultar o *box score* e as médias da temporada.```
+
+## Autor
+
+**Davi Luisello Leão Dias Vianna**  
+Estudante de Engenharia de Software na Universidade de Brasília (UnB — FCTE)
+
+* **LinkedIn:** [linkedin.com/in/davi-luisello-77a7093a9](https://www.linkedin.com/in/davi-luisello-77a7093a9/)
+* **GitHub:** [github.com/DaviLuisello](https://github.com/DaviLuisello)
+* **E-mail:** davileaovianna@gmail.com
