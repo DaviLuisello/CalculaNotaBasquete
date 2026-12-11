@@ -1,18 +1,11 @@
-## Getting Started
-
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
-
-## Folder Structure
-
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+🏀 Simulador de Nota de Jogador de Basquete (Estilo SofaScore)Projeto desenvolvido em Java com foco na aplicação prática dos pilares da Programação Orientada a Objetos (POO). O sistema simula a avaliação de desempenho de jogadores da NBA em partidas individuais (escala de 3.0 a 10.0), registrando o histórico de jogos e calculando automaticamente as médias acumuladas da temporada.🎯 Conceitos de POO AplicadosInterface (Avaliavel): Define o contrato obrigatório calcularNota(Partida partida), garantindo que qualquer tipo de jogador saiba calcular sua própria pontuação de desempenho.Classe Abstrata (Jogador): Centraliza os atributos comuns (nome e historicoPartidas), o fluxo de registro de jogos e os métodos de cálculo das médias da temporada, evitando repetição de código.Herança e Polimorfismo (Armador, Ala, Pivo): Subclasses que estendem Jogador e sobrescrevem o método calcularNota(), aplicando multiplicadores específicos para refletir o impacto esperado de cada posição em quadra.Composição (Partida): Representa as estatísticas individuais de cada jogo registrado no histórico do atleta (relação 1 para 0..*).📐 Arquitetura e Diagrama UMLA estrutura de classes, assinaturas de métodos e relacionamentos do projeto pode ser consultada no diagrama completo:👉 Visualizar Diagrama de Classes UML (PDF)(Caso salve o PDF na raiz do repositório, ajuste o caminho do link acima para ./diagrama_uml_simulador_nba.pdf)Estrutura de Pastassrc/
+├── model/
+│   ├── Avaliavel.java    # Interface com o contrato de avaliação
+│   ├── Jogador.java      # Classe abstrata com histórico e médias da temporada
+│   ├── Armador.java      # Especialização com pesos para criação e perímetro
+│   ├── Ala.java          # Especialização com pesos equilibrados
+│   ├── Pivo.java         # Especialização com pesos para garrafão e proteção de aro
+│   └── Partida.java      # Estatísticas brutas e nota individual do jogo
+└── Main.java             # Interface de execução e testes via console
+📊 Lógica de Cálculo da NotaO cálculo adapta métricas de eficiência da NBA (EFF e Game Score) para a escala de 3.0 a 10.0, tendo 6.5 como nota de atuação neutra/mediana.1. Pontuação Base de Eficiência$$\text{Base} = (\text{Pts} \times P_1) + (\text{Reb} \times P_2) + (\text{Ast} \times P_3) + (\text{Roubos} \times P_4) + (\text{Tocos} \times P_5) - (\text{Erros de Arremesso} \times 0.7) - (\text{Turnovers} \times 1.0)$$2. Pesos por PosiçãoEstatísticaArmador (Armador)Ala (Ala)Pivô (Pivo)Pontos ($P_1$)1.01.11.0Rebotes ($P_2$)0.81.11.4Assistências ($P_3$)1.51.10.8Roubos de Bola ($P_4$)1.81.51.0Tocos ($P_5$)0.81.31.83. Conversão para Escala SofaScore$$\text{Nota} = \max\left(3.0,\; \min\left(10.0,\; 6.5 + \frac{\text{Base} - 12.0}{10.0}\right)\right)$$🚀 Como ExecutarClone o repositório:git clone https://github.com/seu-usuario/seu-repositorio.git
+Abra o projeto na sua IDE Java de preferência (VS Code, IntelliJ ou Eclipse).Compile e execute a classe Main.java para cadastrar um jogador, registrar partidas e consultar as médias da temporada.
