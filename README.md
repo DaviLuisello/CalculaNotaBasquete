@@ -40,7 +40,7 @@ A estrutura final de classes, assinaturas de métodos e relacionamentos do proje
 
 
 
-👉 [Abrir Diagrama de Classes UML (PDF)](docs/diagrama_uml_simulador_nba.pdf)
+👉 O diagrama de classes completo está disponível na pasta `docs/diagrama_uml_simulador_nba.pdf` deste repositório.
 
 
 ### Estrutura de Pastas
