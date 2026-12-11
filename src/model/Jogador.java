@@ -19,48 +19,101 @@ public abstract class Jogador implements Avaliavel {
 
     }
 
-    private double calcularNota(Partida partida) {
-
-    
-    }
-
     public double calcularMediaPontos(){
         if(historicoPartidas.isEmpty()){
             return 0.0;
         } 
         double soma = 0.0;
-        for-each(Partida p : historicoPartidas ){
-            soma += get
+        for(Partida p : historicoPartidas ){
+            soma += p.getPontos();
         }
+        return soma/historicoPartidas.size();
 
     }
 
      public double calcularMediaRebotes(){
 
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getRebotes();
+        }
+        return soma/historicoPartidas.size();
     }
 
      public double calcularMediaAssistencias(){
 
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getAssistencias();
+        }
+        return soma/historicoPartidas.size();
     }
 
      public double calcularMediaRoubosBola(){
 
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getRoubosBola();
+        }
+        return soma/historicoPartidas.size();
     }
 
      public double calcularMediaTocos(){
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getTocos();
+        }
+        return soma/historicoPartidas.size();
 
     }
 
      public double calcularMediaTurnovers(){
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getTurnovers();
+        }
+        return soma/historicoPartidas.size();
 
     }
 
      public double calcularMediaAproveitamento(){
 
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getAproveitamentoArremessos();
+        }
+        return soma/historicoPartidas.size();
+
     }
 
      public double calcularMediaNota(){
 
+          if(historicoPartidas.isEmpty()){
+            return 0.0;
+        } 
+        double soma = 0.0;
+        for(Partida p : historicoPartidas ){
+            soma += p.getNotaPartida();
+        }
+        return soma/historicoPartidas.size();
     }
 
     public List<Partida> getHistoricoPartidas(){
